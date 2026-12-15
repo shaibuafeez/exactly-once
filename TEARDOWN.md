@@ -14,8 +14,9 @@ today, and each item notes what I could not know. Every "how to verify" is a tes
   happened before it tries again. That way a coin is not bought twice".
 
 Speed for exits, safety for everything else. Both are right, and today they pull in opposite directions, because
-on Solana a re-signed transaction is safe only once the first one's blockhash has expired, which the docs put at
-about 30 seconds.
+on Solana a re-signed transaction is safe only once the first one's blockhash has expired. That is still 150
+blocks, but since Alpenglow went live on mainnet (21 October 2026) slots are about 200 ms, so the docs now put it
+at "about 30 seconds" (sources in `RESEARCH.md`).
 
 **What to change.** Give every order an idempotency key that the chain enforces. Each attempt of an order starts
 with one System Program instruction that creates a small account derived from the wallet and the order id. The
@@ -68,7 +69,7 @@ refusing requests from Railway's shared IP, and almost every cash-out behind tha
 
 **What to change.** Mark an attempt expired only when two providers each show a finalized block height past its
 `lastValidBlockHeight` and neither knows the signature when asked to search history. One sighting from any
-provider overrides any number of "unknown" answers. Since Alpenglow, finalized arrives with confirmed, so the
+provider overrides any number of "unknown" answers. Since Alpenglow, the docs say `confirmed` and `finalized` "arrive together", so the
 stricter check costs no time. Broadcast to every provider, skip one that keeps failing, and journal the signed
 bytes before sending so a restart resumes the same transaction.
 
